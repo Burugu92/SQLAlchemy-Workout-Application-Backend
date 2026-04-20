@@ -12,13 +12,13 @@ from schemas import (
 
 def register_routes(app):
 
-    # HOME
+    # Home Route
     @app.route('/')
     def home():
         return {"message": "Workout API is running"}
 
 
-    # WORKOUT ROUTES
+    # workout routes
 
     @app.route('/workouts', methods=['GET'])
     def get_workouts():
@@ -64,7 +64,7 @@ def register_routes(app):
         return {"message": "Workout deleted"}, 200
 
 
-    # EXERCISE ROUTES
+    # exercise routes
 
     @app.route('/exercises', methods=['GET'])
     def get_exercises():
@@ -110,7 +110,7 @@ def register_routes(app):
         return {"message": "Exercise deleted"}, 200
 
 
-    # ADD EXERCISE TO WORKOUT
+    # workout_exercise routes (stretch goal)
 
     @app.route('/workouts/<int:workout_id>/exercises/<int:exercise_id>/workout_exercises', methods=['POST'])
     def add_exercise_to_workout(workout_id, exercise_id):

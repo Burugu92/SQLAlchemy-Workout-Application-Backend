@@ -46,7 +46,7 @@ class ExerciseSchema(Schema):
     category = fields.Str(required=True)
     equipment_needed = fields.Bool(required=True)
 
-    # Show workouts (light version)
+    # Show workouts that include this exercise (lightweight to avoid recursion)
     workouts = fields.Nested(
         lambda: WorkoutSchema(only=("id", "date", "duration_minutes")),
         many=True

@@ -76,11 +76,11 @@ class WorkoutSchema(Schema):
     duration_minutes = fields.Int(required=True)
     notes = fields.Str()
 
-    # Include join table data (THIS HITS STRETCH GOAL)
+    # Show exercises with details about the workout_exercise association
     workout_exercises = fields.Nested(
         WorkoutExerciseSchema,
         many=True,
-        exclude=("workout",)  # prevent circular reference
+        exclude=("workout", "workout_id", "exercise_id")  # prevent circular reference
     )
 
     # Also include exercises (clean view)
